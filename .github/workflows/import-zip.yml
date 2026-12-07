@@ -2,7 +2,7 @@ name: Import project zip
 on:
   push:
     branches: [main]
-    paths: ['project.zip']
+    paths: ['*.zip']
   workflow_dispatch:
 permissions:
   contents: write
@@ -11,13 +11,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Unpack project.zip
+      - name: Unpack zip
         run: |
           set -e
-          test -f project.zip
-          unzip -q project.zip -d /tmp/project
+          ZIP=$(ls *.zip | head -1)
+          test -n "$ZIP"
+          unzip -q "$ZIP" -d /tmp/project
           rsync -a --exclude='.git' --exclude='.github' /tmp/project/ ./
-          rm project.zip
+          rm -- "$ZIP"
       - name: Commit imported files
         run: |
           git config user.name "github-actions[bot]"
