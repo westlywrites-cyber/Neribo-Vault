@@ -1,0 +1,9 @@
+.gradle/
+build/
+local.properties
+.idea/
+*.iml
+.kotlin/
+.DS_Store
+# Coder preview libraries are downloaded by the CI build, never committed
+app/src/main/assets/coder/vendor/
